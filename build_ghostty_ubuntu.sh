@@ -12,7 +12,7 @@ APT_AUTH=$(printf 'machine deb.griffo.io\nlogin %s\npassword %s\n' \
 export APT_AUTH
 # No noble: ghostty 1.4.0 needs GTK >= 4.18 and libadwaita >= 1.7, and noble
 # only has 4.14 and 1.5.
-declare -a arr=("questing" "resolute")
+declare -a arr=("questing" "resolute" "stonking")
 for i in "${arr[@]}"
 do
   UBUNTU_DIST=$i
