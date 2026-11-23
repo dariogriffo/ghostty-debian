@@ -79,7 +79,7 @@ done
 echo ""
 echo "Building Ubuntu source packages..."
 # No noble, as in build_ghostty_ubuntu.sh
-UBUNTU_DISTS=("questing" "resolute")
+UBUNTU_DISTS=("questing" "resolute" "stonking")
 for dist in "${UBUNTU_DISTS[@]}"; do
     build_source_package "$dist"
 done
