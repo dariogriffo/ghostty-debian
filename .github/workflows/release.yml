@@ -15,6 +15,13 @@ on:
 permissions:
   contents: write
 
+# One build at a time in this repo: a manual dispatch and an automatic one
+# (check-upstream.yml, or upstream_watch.py on the mirror) queue instead of
+# racing each other for the same release tag.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   check-tag:
     name: Check upstream tag exists
