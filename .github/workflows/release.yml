@@ -48,7 +48,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - name: Checkout ghostty-debian
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Validate upstream license permits paid distribution
         env:
@@ -62,7 +62,7 @@ jobs:
         run: ./build_ghostty_debian.sh ${{ inputs.ghostty_version }} ${{ inputs.build_version }}
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: artifact-${{ matrix.arch }}
           path: |
@@ -85,7 +85,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - name: Checkout ghostty-debian
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Validate upstream license permits paid distribution
         env:
@@ -99,7 +99,7 @@ jobs:
         run: ./build_ghostty_ubuntu.sh ${{ inputs.ghostty_version }} ${{ inputs.build_version }}
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ubuntu-artifact-${{ matrix.arch }}
           path: |
@@ -114,7 +114,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout ghostty-debian
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Install packaging tools
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends dpkg-dev devscripts wget ca-certificates
@@ -123,7 +123,7 @@ jobs:
         run: ./build_src.sh ${{ inputs.ghostty_version }} ${{ inputs.build_version }}
 
       - name: Upload source artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: source-artifact
           path: |
@@ -138,24 +138,24 @@ jobs:
     needs: [build-ghostty, build-ghostty-ubuntu, build-src]
     steps:
       - name: Download Debian binary artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: artifact-*
           merge-multiple: true
 
       - name: Download Ubuntu binary artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: ubuntu-artifact-*
           merge-multiple: true
 
       - name: Download source artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: source-artifact
 
       - name: Publish Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           draft: false
           files: |
